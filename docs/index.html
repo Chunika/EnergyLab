@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EnergyLab — Household Energy Planner</title><style>:root{color-scheme:light;--text:#182925;--muted:#60706b;--green:#417a4d;--paper:#f0f3ec;--line:#dce4da;--ink:#132f2b;--lime:#c6ff6a;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #609836;outline-offset:3px}.layout{max-width:1800px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{background:#152e29;color:#dfece0;padding:29px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;letter-spacing:-1px;line-height:1}.logo{background:var(--lime);color:var(--ink);height:44px;width:44px;display:grid;place-items:center;border-radius:12px;font-size:25px;flex-shrink:0}.brand small{display:block;font-size:8px;letter-spacing:1.6px;color:#a6bcb0;margin-top:8px}.green{color:var(--lime)}.nav-label{font-size:11px;letter-spacing:1.6px;color:#8da69a;margin:49px 0 12px}.sidebar nav{display:grid;gap:5px}.sidebar nav a{padding:12px 10px;border-radius:10px;font-size:14px;display:flex;gap:11px;align-items:center}.sidebar nav a:hover,.sidebar nav a.selected{background:#28443a;color:white}.sidebar nav a span{color:var(--lime);font-weight:bold;font-size:18px;width:18px;text-align:center}.sidebar-bottom{margin-top:auto;border-top:1px solid #375047;padding-top:22px;display:flex;gap:10px;font-size:12px;align-items:center}.sidebar-bottom small{display:block;color:#a9bdb1;font-size:10px}.status-dot{height:8px;width:8px;display:inline-block;background:#99d65b;border-radius:50%;box-shadow:0 0 0 4px #99d65b25;flex-shrink:0}main{min-width:0;padding:34px 38px;max-width:1500px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:10px;font-weight:800;color:#718079;margin:0 0 8px;display:flex;align-items:center;gap:8px}h1{font-size:clamp(34px,4vw,48px);letter-spacing:-2.3px;line-height:1.05;margin:8px 0 9px;font-weight:750}h2{font-size:21px;letter-spacing:-.6px;line-height:1.2;margin:0 0 5px}p{margin:6px 0}.top p,.muted,.footnote{color:var(--muted)}.muted{font-size:13px}.footnote{font-size:12px;margin-top:17px}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:11px 16px;font-weight:700;font-size:13px;white-space:nowrap;transition:background .15s}.primary{background:#254b3b;color:white}.primary:hover{background:#386746}.secondary{background:#fff;border-color:#cad8c8;color:var(--ink)}.secondary:hover{background:#e4eedc}.hero{background:var(--ink);color:#e7f2e7;border-radius:19px;padding:27px 29px;display:flex;justify-content:space-between;align-items:center;min-height:181px;position:relative;overflow:hidden;background-image:radial-gradient(ellipse at 87% 90%,#294d3f 0,transparent 58%)}.hero .eyebrow{color:#98b3a5}.hero-money{font-size:clamp(42px,8vw,64px);line-height:1.15;color:var(--lime);font-weight:760;letter-spacing:-3px}.hero-note{color:#b4cbbd;font-size:13px}.hero-side{display:flex;align-items:flex-end;flex-direction:column;font-size:11px;color:#aac0b1}.pill{border:1px solid #6c9175;color:#c7e5b9;padding:5px 10px;border-radius:30px;font-size:10px;letter-spacing:1px}.wave{letter-spacing:-7px;font-size:43px;line-height:1.35;color:#b9ed9160;user-select:none;max-width:155px;overflow:hidden}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0;box-shadow:0 2px 6px #172e1910}.metrics .card{padding:22px 18px}.metric-label{color:var(--muted);font-size:12px;font-weight:600;display:block}.metrics strong{font-size:clamp(23px,3vw,32px);line-height:1.15;display:block;letter-spacing:-1.2px;margin:9px 0 6px}.metrics small{font-size:11px;color:var(--muted)}.row{display:grid;grid-template-columns:1.15fr 1fr;gap:15px;margin:15px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.badge{color:#536b58;background:#e6eee0;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:700;white-space:nowrap}.chart{display:grid;gap:12px;margin:12px 0}.bar-row{display:grid;grid-template-columns:minmax(90px,130px) 1fr 62px;align-items:center;gap:10px;font-size:12px}.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-row strong{text-align:right;font-size:12px}.bar-track{height:12px;background:#edf2eb;border-radius:4px;overflow:hidden}.bar-svg{display:block;width:100%;height:100%;color:#75a963}.bar-row:nth-child(even) .bar-svg{color:#3f735b}.insight{background:#e9f1d9;display:flex;flex-direction:column}.top-device{font-size:14px;font-weight:600;color:#3e5b49;margin-top:15px;overflow-wrap:anywhere}.big-stat{font-size:42px;font-weight:800;letter-spacing:-2px;line-height:1.15;margin:7px 0}.insight-bottom{margin-top:auto;padding-top:18px;display:flex;gap:10px;align-items:flex-start}.insight-bottom span{background:#c9deac;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0}.insight-bottom p{font-size:12px;color:#446046;line-height:1.55}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:675px;font-size:13px}th{text-align:left;padding:9px;color:#7a8a82;font-size:10px;letter-spacing:1px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #eef2ed;white-space:nowrap}td:first-child{min-width:145px;max-width:200px;white-space:normal;overflow-wrap:anywhere}td small{display:block;color:#697c6f;font-size:11px}.table-actions{display:flex;gap:6px}.icon{background:#f1f5ee;color:var(--ink);border:1px solid #dfe8db;border-radius:7px;padding:4px 8px;font-weight:700}.icon:hover{background:#dfebd7}.delete{color:#a03939}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:grid;gap:5px;font-weight:650;font-size:12px;color:#466052}input,select{width:100%;padding:10px 11px;background:#f8faf6;border:1px solid #d7e0d4;border-radius:8px;color:var(--ink);min-width:0}.settings{margin:19px 0}.settings button{margin-top:12px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.compare div{border-top:1px solid var(--line);padding-top:12px}.compare small,.saving-result small{display:block;color:#6b7e70;font-size:11px}.compare strong{display:block;font-size:21px;letter-spacing:-.8px}.result{background:#f1f6e8;border:1px solid #dbe8cc;color:#3f6640;padding:12px;border-radius:9px;font-weight:700;font-size:13px}.result.worse{color:#8e4a31;background:#f9eee8;border-color:#ecd8ce}.scenario-chart{margin:22px 0;display:grid;gap:13px}.saving-result{background:#203f32;color:white;padding:18px;border-radius:12px;position:relative}.saving-result small{color:#c3d6c6}.saving-result strong{display:block;color:#c6ff6a;font-size:36px;font-weight:750;letter-spacing:-1.5px}.saving-result span{font-size:12px;color:#c6d9cd}.notice{padding:12px;border-radius:8px;margin:12px 0}.error{background:#ffe5e1;color:#8f2f25}.notice[hidden]{display:none}footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin:25px 0 4px}.text-button{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:700;text-decoration:underline}dialog{border:1px solid #d0ddcb;border-radius:16px;width:min(480px,calc(100% - 24px));padding:25px;color:var(--ink);box-shadow:0 20px 70px #0e201f60}dialog::backdrop{background:#102a23a0}dialog form{display:grid;gap:13px}dialog .section-head{margin:0}dialog .section-head .icon{font-size:22px;line-height:1}dialog .dialog-actions{display:flex;justify-content:flex-end;gap:9px}.no-data{text-align:center;padding:25px;color:var(--muted)}.sr-only,.skip:not(:focus){position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}.skip:focus{position:absolute;background:white;padding:10px;z-index:5}
+@media(max-width:1000px){.layout{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:22px 14px}.brand{font-size:23px}.logo{width:37px;height:37px}main{padding:26px 20px}.card{padding:17px}.row{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:minmax(70px,100px) 1fr 49px;gap:6px}}@media(max-width:760px){.layout{display:block}.sidebar{position:static;height:auto;padding:17px 18px}.sidebar nav{display:flex;overflow:auto;gap:6px;margin-top:15px}.sidebar nav a{white-space:nowrap;padding:8px 10px;font-size:12px}.sidebar-bottom,.nav-label{display:none}.brand small{display:inline;margin-left:10px}.top{align-items:flex-start}.top .button{margin-top:5px}.metrics{gap:8px}.metrics .card{padding:13px 10px}.row{grid-template-columns:1fr}.hero{padding:20px;min-height:145px}.hero-side .wave{font-size:29px;letter-spacing:-5px}.hero-side{max-width:100px}.hero-money{letter-spacing:-2px}.section-head{flex-wrap:wrap;gap:9px}h2{font-size:20px}.bar-row{grid-template-columns:105px 1fr 65px}.top p{font-size:12px}.card{border-radius:12px}}@media(max-width:420px){main{padding:18px 12px}.top{display:block}.top .button{margin-top:12px}.metrics{grid-template-columns:1fr}.metrics .card{padding:15px;display:grid;grid-template-columns:1fr auto;align-items:center}.metrics strong{grid-row:1/3;grid-column:2;margin:0}.metrics small{grid-column:1}.hero-side .wave{display:none}.hero-note{max-width:200px}.hero-money{font-size:44px}.bar-row{grid-template-columns:100px 1fr 52px}.form-grid{gap:10px}footer{align-items:flex-start}}
+</style></head>
+<body><a class="skip" href="#main">Skip to dashboard</a>
+<div class="layout"><aside class="sidebar"><a class="brand" href="#main"><span class="logo">⚡</span><span>energy<span class="green">lab</span><small>HOUSEHOLD PLANNER</small></span></a>
+<p class="nav-label">WORKSPACE</p><nav aria-label="Dashboard"><a href="#main" class="selected"><span>◫</span> Overview</a><a href="#devices"><span>◉</span> Appliances</a><a href="#tariffs"><span>↔</span> Tariff comparison</a><a href="#scenario"><span>↘</span> Savings scenario</a></nav>
+<div class="sidebar-bottom"><div class="status-dot"></div><div>Browser demo<small>Data stays in this browser</small></div></div></aside>
+<main id="main"><header class="top"><div><div class="eyebrow"><span class="status-dot"></span> BROWSER DEMO / SAMPLE DATA</div><h1>Know your power.</h1><p>Estimate household consumption, compare tariffs and find savings.</p></div><a class="button secondary" href="/api/export.csv" download>↓ Export CSV</a></header>
+<div id="error" class="notice error" role="alert" hidden></div><div id="status" role="status" class="sr-only"></div>
+<section class="hero"><div><p class="eyebrow">ESTIMATED MONTHLY BILL</p><div class="hero-money" id="month-cost">—</div><p class="hero-note" id="hero-note">Loading household data…</p></div><div class="hero-side"><span class="pill">ESTIMATE</span><div class="wave">╱╲╱╲╱╲</div><span id="billing-period">Billing period</span></div></section>
+<div class="metrics"><article class="card"><span class="metric-label">Monthly energy</span><strong id="month-kwh">—</strong><small>Electricity consumed · kWh</small></article><article class="card"><span class="metric-label">Annual electricity cost</span><strong id="year-cost">—</strong><small>365 days + 12 fixed fees</small></article><article class="card"><span class="metric-label">Potential annual savings</span><strong id="year-save">—</strong><small>From your usage reduction plan</small></article></div>
+<div class="row"><section class="card breakdown"><div class="section-head"><div><p class="eyebrow">01 / BREAKDOWN</p><h2>Where your energy goes</h2></div><span class="badge">kWh / month</span></div><div id="category-chart" class="chart"></div><p class="footnote">Calculated from average run time, rated watts and appliance quantity.</p></section>
+<section class="card insight"><p class="eyebrow">02 / INSIGHT</p><h2>Highest-energy appliance</h2><div class="top-device" id="top-device">—</div><div class="big-stat" id="top-cost">—</div><p id="top-note" class="muted">Add appliances to see your breakdown.</p><div class="insight-bottom"><span>⚡</span><p>Reducing operating hours or using a more efficient appliance lowers energy costs, while fixed fees remain unchanged.</p></div></section></div>
+<section class="card" id="devices"><div class="section-head"><div><p class="eyebrow">03 / HOUSEHOLD INVENTORY</p><h2>Appliances</h2><p class="muted">Manage power ratings, actual usage and reduction goals.</p></div><button id="add-device" class="button primary">+ Add appliance</button></div><div class="table-wrap"><table><thead><tr><th>APPLIANCE</th><th>POWER</th><th>H/DAY</th><th>QTY</th><th>kWh/MO</th><th>€/MO</th><th>REDUCE</th><th>EDIT</th></tr></thead><tbody id="device-rows"></tbody></table></div><p class="footnote">For cycling devices such as refrigerators, use estimated effective running hours or measured average consumption.</p></section>
+<div class="row"><section class="card" id="tariffs"><p class="eyebrow">04 / TARIFF COMPARISON</p><h2>Find the better plan</h2><p class="muted">Enter actual prices from your provider. Default rates are illustrative.</p>
+<form id="settings-form" class="settings"><div class="form-grid"><label>Current €/kWh<input name="rate" type="number" min="0" max="10" step=".001" required></label><label>Current fixed fee €/mo<input name="fixed_fee" type="number" min="0" max="10000" step=".01" required></label><label>Alternative €/kWh<input name="alternate_rate" type="number" min="0" max="10" step=".001" required></label><label>Alternative fixed fee €/mo<input name="alternate_fee" type="number" min="0" max="10000" step=".01" required></label><label>Billing days<select name="days"><option>28</option><option>29</option><option>30</option><option>31</option></select></label></div><button class="button secondary" type="submit">Update tariffs</button></form>
+<div class="compare"><div><small>Current / month</small><strong id="compare-current">—</strong></div><div><small>Alternative / month</small><strong id="compare-alt">—</strong></div></div><div id="tariff-result" class="result">—</div></section>
+<section class="card" id="scenario"><p class="eyebrow">05 / WHAT-IF SCENARIO</p><h2>Less energy, lower bills.</h2><p class="muted">Edit the reduction target on each appliance. The scenario applies to running hours, not power rating.</p><div id="saving-graphic" class="scenario-chart"></div><div class="compare"><div><small>Base energy / mo</small><strong id="base-energy">—</strong></div><div><small>Scenario energy / mo</small><strong id="scenario-energy">—</strong></div></div><div class="saving-result"><small>Estimated monthly saving</small><strong id="month-save">—</strong><span id="scenario-percent"></span></div><p class="footnote">Annual estimates assume the same daily usage for 365 days. Real bills may contain additional taxes, time-of-use charges and seasonal changes.</p></section></div>
+<footer><span>EnergyLab · Browser-only preview · See GitHub for the Python/SQLite application</span><button class="text-button" id="reset-demo">Reset sample data</button></footer></main></div>
+<dialog id="device-dialog"><form id="device-form"><div class="section-head"><div><p class="eyebrow">APPLIANCE INPUT</p><h2 id="modal-title">Add appliance</h2></div><button type="button" class="icon" id="close-dialog" aria-label="Close dialog">×</button></div><label>Name<input name="name" maxlength="70" required placeholder="e.g. Dishwasher"></label><label>Category<select name="category"><option>Heating &amp; cooling</option><option>Kitchen</option><option>Lighting</option><option>Electronics</option><option>Other</option></select></label><div class="form-grid"><label>Power (W)<input name="watts" type="number" min="0" max="100000" step="any" required placeholder="1000"></label><label>Hours per day<input name="hours" type="number" min="0" max="24" step="any" required placeholder="1.5"></label><label>Quantity<input name="quantity" type="number" min="1" max="1000" step="1" value="1" required></label><label>Usage reduction (%)<input name="reduction" type="number" min="0" max="100" step="any" value="0" required></label></div><p class="muted">Use the appliance's effective power and average daily runtime.</p><div id="form-error" class="notice error" role="alert" hidden></div><div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button primary">Save appliance</button></div></form></dialog>
+<script>window.ENERGYLAB_CONFIG={"settings": {"rate": 0.24, "alternate_rate": 0.19, "fixed_fee": 5, "alternate_fee": 7, "days": 30}, "devices": [{"name": "Refrigerator", "category": "Kitchen", "watts": 140, "hours": 8, "quantity": 1, "reduction": 0}, {"name": "Laptop", "category": "Electronics", "watts": 65, "hours": 6, "quantity": 1, "reduction": 10}, {"name": "LED lights", "category": "Lighting", "watts": 9, "hours": 5, "quantity": 8, "reduction": 20}, {"name": "Electric heater", "category": "Heating & cooling", "watts": 1500, "hours": 2, "quantity": 1, "reduction": 20}, {"name": "Washing machine", "category": "Other", "watts": 1000, "hours": 0.5, "quantity": 1, "reduction": 10}]};
+/* Browser-only simulation for the portfolio demo. The full app uses Python/SQLite. */
+(function(root){
+  "use strict";
+  function summarize(devices,s){
+    const rows=devices.map(d=>{
+      const daily=d.watts/1000*d.hours*d.quantity,monthly=daily*s.days;
+      return {...d,daily_kwh:daily,monthly_kwh:monthly,yearly_kwh:daily*365,
+        monthly_cost:monthly*s.rate,yearly_cost:daily*365*s.rate,
+        saved_monthly_kwh:monthly*d.reduction/100,saved_yearly_kwh:daily*365*d.reduction/100};
+    });
+    const sum=k=>rows.reduce((n,x)=>n+x[k],0),m=sum("monthly_kwh"),y=sum("yearly_kwh"),sm=sum("saved_monthly_kwh"),sy=sum("saved_yearly_kwh");
+    const current=m*s.rate+s.fixed_fee,alt=m*s.alternate_rate+s.alternate_fee;
+    return {devices:rows,monthly_kwh:m,yearly_kwh:y,monthly_cost:current,yearly_cost:y*s.rate+12*s.fixed_fee,
+      monthly_variable:m*s.rate,alternative_monthly_cost:alt,alternative_yearly_cost:y*s.alternate_rate+12*s.alternate_fee,
+      alternative_monthly_saving:current-alt,alternative_yearly_saving:y*(s.rate-s.alternate_rate)+12*(s.fixed_fee-s.alternate_fee),
+      scenario_monthly_cost:(m-sm)*s.rate+s.fixed_fee,scenario_monthly_saving:sm*s.rate,scenario_yearly_saving:sy*s.rate,
+      scenario_monthly_kwh:m-sm,scenario_yearly_kwh:y-sy};
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={summarize};return;}
+  const categories=["Heating & cooling","Kitchen","Lighting","Electronics","Other"];
+  const initial=()=>({settings:{...root.ENERGYLAB_CONFIG.settings},devices:root.ENERGYLAB_CONFIG.devices.map((d,i)=>({...d,id:i+1})),nextId:root.ENERGYLAB_CONFIG.devices.length+1});
+  let state=initial(),key="energylab-portfolio-demo-v1";
+  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.devices)&&saved.settings&&Number.isInteger(saved.nextId))state=saved;}catch(_){}
+  function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(_){}}
+  function number(raw,field,min,max,integer=false){const n=Number(raw);if(raw===null||raw===""||typeof raw==="boolean"||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error(field+" must be between "+min+" and "+max+".");return n;}
+  function device(raw){const name=typeof raw.name==="string"?raw.name.trim():"";if(!name||name.length>70||/[\u0000-\u001f]/.test(name))throw Error("Enter a valid device name.");if(!categories.includes(raw.category))throw Error("Choose a valid category.");return {name,category:raw.category,watts:number(raw.watts,"Power",0,100000),hours:number(raw.hours,"Hours",0,24),quantity:number(raw.quantity,"Quantity",1,1000,true),reduction:number(raw.reduction,"Reduction",0,100)};}
+  function settings(raw){return {rate:number(raw.rate,"Current rate",0,10),alternate_rate:number(raw.alternate_rate,"Alternate rate",0,10),fixed_fee:number(raw.fixed_fee,"Current fee",0,10000),alternate_fee:number(raw.alternate_fee,"Alternate fee",0,10000),days:number(raw.days,"Days",28,31,true)};}
+  function reply(body,status=200){return Promise.resolve({ok:status<400,status,json:async()=>body});}
+  const nativeFetch=root.fetch.bind(root);
+  root.fetch=function(path,options={}){
+    if(typeof path!=="string"||!path.startsWith("/api/"))return nativeFetch(path,options);
+    const method=options.method||"GET";
+    try{
+      const data=options.body?JSON.parse(options.body):{};
+      if(path==="/api/state"&&method==="GET"){}
+      else if(path==="/api/devices"&&method==="POST"){if(state.devices.length>=100)throw Error("Maximum 100 appliances.");const d=device(data);state.devices.push({...d,id:state.nextId++});}
+      else if(path==="/api/settings"&&method==="PUT"){state.settings=settings(data);}
+      else if(path==="/api/reset"&&method==="POST"){state=initial();}
+      else if(path.startsWith("/api/devices/")){
+        const id=Number(path.split("/").pop()),i=state.devices.findIndex(d=>d.id===id);
+        if(i<0)return reply({error:"Device not found."},404);
+        if(method==="DELETE")state.devices.splice(i,1);
+        else if(method==="PUT")state.devices[i]={...device(data),id};
+        else return reply({error:"Method not allowed."},405);
+      }else return reply({error:"Not found."},404);
+      if(method!=="GET")save();
+      return reply({settings:state.settings,summary:summarize(state.devices,state.settings)});
+    }catch(error){return reply({error:error.message},400);}
+  };
+  document.addEventListener("DOMContentLoaded",()=>{
+    const link=document.querySelector('a[href="/api/export.csv"]');
+    link.addEventListener("click",event=>{
+      event.preventDefault();
+      const quote=x=>'"'+String(x).replaceAll('"','""')+'"';
+      const safe=x=>/^[\s]*[=+@-]/.test(x)?"'"+x:x;
+      const v=summarize(state.devices,state.settings);
+      const rows=[["Device","Category","Power (W)","Hours/day","Quantity","Reduction (%)","Monthly kWh","Monthly energy cost (EUR)","Annual kWh","Annual energy cost (EUR)"],
+        ...v.devices.map(d=>[safe(d.name),d.category,d.watts,d.hours,d.quantity,d.reduction,d.monthly_kwh.toFixed(6),d.monthly_cost.toFixed(6),d.yearly_kwh.toFixed(6),d.yearly_cost.toFixed(6)]),
+        [],["Billing days",state.settings.days],["Current rate",state.settings.rate],["Current fixed fee",state.settings.fixed_fee],["Total monthly cost",v.monthly_cost.toFixed(6)],["Total annual cost",v.yearly_cost.toFixed(6)],["Alternative monthly cost",v.alternative_monthly_cost.toFixed(6)],["Scenario monthly saving",v.scenario_monthly_saving.toFixed(6)]];
+      const url=URL.createObjectURL(new Blob([rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+      const a=document.createElement("a");a.href=url;a.download="energylab-demo-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    });
+  });
+})(typeof window==="undefined"?globalThis:window);
+
+"use strict";
+const $=id=>document.getElementById(id);
+const money=x=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(x);
+const num=x=>new Intl.NumberFormat("en-IE",{maximumFractionDigits:2}).format(x);
+const cats=["Heating & cooling","Kitchen","Lighting","Electronics","Other"];
+let snapshot=null,editId=null,busy=false;
+const dialog=$("device-dialog"),deviceForm=$("device-form"),settingsForm=$("settings-form");
+function showError(message, target=$("error")){target.hidden=!message;target.textContent=message||"";}
+function say(message){$("status").textContent=message;}
+function set(id,value){$(id).textContent=value;}
+function element(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function bar(label,value,max){
+  const row=element("div","bar-row");row.append(element("span","bar-label",label));
+  const track=element("div","bar-track"),svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","bar-svg");svg.setAttribute("viewBox","0 0 100 10");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");
+  const rect=document.createElementNS(svg.namespaceURI,"rect");rect.setAttribute("width",max>0?Math.max(0,Math.min(100,value/max*100)).toFixed(4):"0");rect.setAttribute("height","10");rect.setAttribute("fill","currentColor");svg.append(rect);track.append(svg);row.append(track,element("strong","",num(value)));return row;
+}
+function render(){
+  const s=snapshot.settings,v=snapshot.summary;
+  set("month-cost",money(v.monthly_cost));set("hero-note",num(v.monthly_kwh)+" kWh × "+money(s.rate)+" / kWh, plus "+money(s.fixed_fee)+" fixed fee");
+  set("billing-period",s.days+"-day billing period");
+  set("month-kwh",num(v.monthly_kwh)+" kWh");set("year-cost",money(v.yearly_cost));set("year-save",money(v.scenario_yearly_saving));
+  const totals=cats.map(c=>[c,v.devices.filter(d=>d.category===c).reduce((a,d)=>a+d.monthly_kwh,0)]);
+  const chart=$("category-chart");chart.replaceChildren(...totals.map(([c,x])=>bar(c,x,Math.max(...totals.map(i=>i[1]),0))));
+  const largest=[...v.devices].sort((a,b)=>b.monthly_kwh-a.monthly_kwh)[0];
+  set("top-device",largest?largest.name:"No appliances");set("top-cost",largest?money(largest.monthly_cost):money(0));
+  set("top-note",largest?num(largest.monthly_kwh)+" kWh/month · "+(v.monthly_kwh>0?num(largest.monthly_kwh/v.monthly_kwh*100):"0")+"% of household energy use":"Add appliances to see your breakdown.");
+  const body=$("device-rows");body.replaceChildren();
+  if(!v.devices.length){const tr=element("tr");const td=element("td","no-data","No appliances yet. Add one to start.");td.colSpan=8;tr.append(td);body.append(tr);}
+  for(const d of v.devices){
+    const tr=element("tr"),name=element("td");name.append(element("strong","",d.name),element("small","",d.category));tr.append(name);
+    [num(d.watts)+" W",num(d.hours),d.quantity,num(d.monthly_kwh),money(d.monthly_cost),num(d.reduction)+"%"].forEach(x=>tr.append(element("td","",String(x))));
+    const td=element("td"),actions=element("div","table-actions");
+    const edit=element("button","icon","Edit");edit.type="button";edit.setAttribute("aria-label","Edit "+d.name);edit.addEventListener("click",()=>openDevice(d));
+    const remove=element("button","icon delete","×");remove.type="button";remove.setAttribute("aria-label","Remove "+d.name);remove.addEventListener("click",()=>removeDevice(d));
+    actions.append(edit,remove);td.append(actions);tr.append(td);body.append(tr);
+  }
+  for(const k of Object.keys(s)) settingsForm.elements[k].value=s[k];
+  set("compare-current",money(v.monthly_cost));set("compare-alt",money(v.alternative_monthly_cost));
+  const diff=v.alternative_monthly_saving,t=$("tariff-result");
+  t.classList.toggle("worse",diff<-.005);
+  t.textContent=Math.abs(diff)<.005?"Plans cost the same over this billing period.":diff>0?"Alternative saves "+money(diff)+" / month · "+money(v.alternative_yearly_saving)+" / year (annual estimate).":"Alternative costs "+money(-diff)+" more / month · Annual difference: "+money(-v.alternative_yearly_saving)+".";
+  // A monthly comparison can disagree with annual due to fixed fee and month length.
+  if(diff*v.alternative_yearly_saving<0)t.textContent="Monthly difference: "+money(diff)+" saving; annual difference: "+money(v.alternative_yearly_saving)+" saving. The billing period affects the comparison.";
+  set("base-energy",num(v.monthly_kwh)+" kWh");set("scenario-energy",num(v.scenario_monthly_kwh)+" kWh");
+  $("saving-graphic").replaceChildren(bar("Current usage",v.monthly_kwh,v.monthly_kwh),bar("With reduction",v.scenario_monthly_kwh,v.monthly_kwh));
+  set("month-save",money(v.scenario_monthly_saving));set("scenario-percent",num(v.monthly_kwh>0?(v.monthly_kwh-v.scenario_monthly_kwh)/v.monthly_kwh*100:0)+"% less energy under this scenario");
+}
+async function request(path,method="GET",data){
+  const opts={method,headers:{"Accept":"application/json"}};
+  if(method!=="GET"){opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(data||{});}
+  const response=await fetch(path,opts);
+  const out=await response.json();
+  if(!response.ok)throw Error(out.error||"Request failed.");
+  return out;
+}
+async function mutate(path,method,data,errorTarget=$("error")){
+  if(busy)return false;
+  busy=true;showError("",errorTarget);
+  document.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{snapshot=await request(path,method,data);render();say("Saved.");return true;}
+  catch(e){showError(e.message,errorTarget);return false;}
+  finally{busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);}
+}
+function openDevice(d=null){if(!snapshot)return;editId=d?d.id:null;set("modal-title",d?"Edit appliance":"Add appliance");deviceForm.reset();showError("",$("form-error"));if(d)for(const k of ["name","category","watts","hours","quantity","reduction"])deviceForm.elements[k].value=d[k];dialog.showModal();deviceForm.elements.name.focus();}
+async function removeDevice(d){if(!confirm("Remove "+d.name+" from your household?"))return;await mutate("/api/devices/"+d.id,"DELETE",{});}
+$("add-device").addEventListener("click",()=>openDevice());
+$("close-dialog").addEventListener("click",()=>dialog.close());
+$("cancel-dialog").addEventListener("click",()=>dialog.close());
+deviceForm.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(deviceForm));if(await mutate(editId===null?"/api/devices":"/api/devices/"+editId,editId===null?"POST":"PUT",d,$("form-error")))dialog.close();});
+settingsForm.addEventListener("submit",async e=>{e.preventDefault();await mutate("/api/settings","PUT",Object.fromEntries(new FormData(settingsForm)));});
+$("reset-demo").addEventListener("click",async()=>{if(confirm("Replace all appliances and tariffs with the sample dataset?"))await mutate("/api/reset","POST",{});});
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("selected",x===a));}));
+request("/api/state").then(s=>{snapshot=s;render();}).catch(e=>showError("Unable to load the local database: "+e.message));
+</script></body></html>
