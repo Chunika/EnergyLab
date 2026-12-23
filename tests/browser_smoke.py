@@ -32,9 +32,9 @@ with tempfile.TemporaryDirectory() as folder:
         page.reload()
         page.locator("#device-rows").get_by_text("QA heater",exact=True).wait_for()
         assert page.locator("#month-cost").inner_text()=="€65.26"
-        page.get_by_label("Current €/kWh").fill(".3")
+        page.get_by_label("Current €/kWh").fill(".305")
         page.get_by_role("button",name="Update tariffs").click()
-        expect(page.locator("#hero-note")).to_contain_text("€0.30")
+        expect(page.locator("#hero-note")).to_contain_text("€0.305")
         page.once("dialog",lambda d:d.accept())
         page.get_by_role("button",name="Remove QA heater").click()
         page.locator("#device-rows").get_by_text("QA heater",exact=True).wait_for(state="detached")

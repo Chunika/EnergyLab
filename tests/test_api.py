@@ -72,6 +72,8 @@ class ApiTests(unittest.TestCase):
     def test_validation_cross_origin_and_static(self):
         self.assertEqual(self.call("/api/devices","POST",{"name":"bad"})[0],400)
         self.assertEqual(self.call("/api/reset","POST",{},{"Origin":"https://other.invalid"})[0],403)
+        self.assertEqual(self.call("/api/state",headers={"Host":"attacker.invalid"})[0],403)
+        self.assertEqual(self.call("/api/reset","POST",{},{"Host":"attacker.invalid"})[0],403)
         self.assertEqual(self.call("/api/devices/10000000000","DELETE",{})[0],404)
         self.assertEqual(self.call("/unknown")[0],404)
         for path in ("/","/style.css","/app.js","/favicon.svg"):

@@ -1,6 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const money=x=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(x);
+const rateMoney=x=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:6}).format(x);
 const num=x=>new Intl.NumberFormat("en-IE",{maximumFractionDigits:2}).format(x);
 const cats=["Heating & cooling","Kitchen","Lighting","Electronics","Other"];
 let snapshot=null,editId=null,busy=false;
@@ -17,7 +18,7 @@ function bar(label,value,max){
 }
 function render(){
   const s=snapshot.settings,v=snapshot.summary;
-  set("month-cost",money(v.monthly_cost));set("hero-note",num(v.monthly_kwh)+" kWh × "+money(s.rate)+" / kWh, plus "+money(s.fixed_fee)+" fixed fee");
+  set("month-cost",money(v.monthly_cost));set("hero-note",num(v.monthly_kwh)+" kWh × "+rateMoney(s.rate)+" / kWh, plus "+money(s.fixed_fee)+" fixed fee");
   set("billing-period",s.days+"-day billing period");
   set("month-kwh",num(v.monthly_kwh)+" kWh");set("year-cost",money(v.yearly_cost));set("year-save",money(v.scenario_yearly_saving));
   const totals=cats.map(c=>[c,v.devices.filter(d=>d.category===c).reduce((a,d)=>a+d.monthly_kwh,0)]);

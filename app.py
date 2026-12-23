@@ -52,10 +52,13 @@ def csv_text(snapshot):
     writer.writerow(["Billing days", s["days"]])
     writer.writerow(["Current tariff (EUR/kWh)", s["rate"]])
     writer.writerow(["Current monthly fixed fee (EUR)", s["fixed_fee"]])
+    writer.writerow(["Alternative tariff (EUR/kWh)", s["alternate_rate"]])
+    writer.writerow(["Alternative monthly fixed fee (EUR)", s["alternate_fee"]])
     writer.writerow(["Total monthly cost (EUR)", round(v["monthly_cost"], 6)])
     writer.writerow(["Total annual cost (EUR)", round(v["yearly_cost"], 6)])
     writer.writerow(["Alternative monthly cost (EUR)", round(v["alternative_monthly_cost"], 6)])
     writer.writerow(["Scenario monthly saving (EUR)", round(v["scenario_monthly_saving"], 6)])
+    writer.writerow(["Scenario annual saving (EUR)", round(v["scenario_yearly_saving"], 6)])
     return output.getvalue()
 
 def create_server(db, host="127.0.0.1", port=8000):
@@ -94,7 +97,17 @@ def create_server(db, host="127.0.0.1", port=8000):
             except (UnicodeDecodeError, json.JSONDecodeError):
                 raise ValueError("Invalid JSON.") from None
 
+        def valid_host(self):
+            # Reject arbitrary host names (including DNS rebinding to loopback).
+            port = self.server.server_port
+            allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+            if port == 80:
+                allowed.update(("127.0.0.1", "localhost"))
+            return self.headers.get("Host", "").lower() in allowed
+
         def do_GET(self):
+            if not self.valid_host():
+                return self.json({"error":"Invalid local host."},403)
             path = urlsplit(self.path).path
             if path in STATIC:
                 filename, mime = STATIC[path]
@@ -111,8 +124,10 @@ def create_server(db, host="127.0.0.1", port=8000):
         def mutate(self, method):
             # Reject cross-origin browser mutation requests. APIs require JSON even
             # for delete/reset; regular cross-site HTML forms cannot send this type.
+            if not self.valid_host():
+                return self.json({"error":"Invalid local host."},403)
             origin = self.headers.get("Origin")
-            if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+            if origin and origin.lower() != "http://" + self.headers.get("Host","").lower():
                 return self.json({"error":"Cross-origin request rejected."},403)
             path = urlsplit(self.path).path
             try:

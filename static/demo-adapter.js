@@ -56,7 +56,7 @@
       const v=summarize(state.devices,state.settings);
       const rows=[["Device","Category","Power (W)","Hours/day","Quantity","Reduction (%)","Monthly kWh","Monthly energy cost (EUR)","Annual kWh","Annual energy cost (EUR)"],
         ...v.devices.map(d=>[safe(d.name),d.category,d.watts,d.hours,d.quantity,d.reduction,d.monthly_kwh.toFixed(6),d.monthly_cost.toFixed(6),d.yearly_kwh.toFixed(6),d.yearly_cost.toFixed(6)]),
-        [],["Billing days",state.settings.days],["Current rate",state.settings.rate],["Current fixed fee",state.settings.fixed_fee],["Total monthly cost",v.monthly_cost.toFixed(6)],["Total annual cost",v.yearly_cost.toFixed(6)],["Alternative monthly cost",v.alternative_monthly_cost.toFixed(6)],["Scenario monthly saving",v.scenario_monthly_saving.toFixed(6)]];
+        [],["Billing days",state.settings.days],["Current rate",state.settings.rate],["Current fixed fee",state.settings.fixed_fee],["Alternative rate",state.settings.alternate_rate],["Alternative fixed fee",state.settings.alternate_fee],["Total monthly cost",v.monthly_cost.toFixed(6)],["Total annual cost",v.yearly_cost.toFixed(6)],["Alternative monthly cost",v.alternative_monthly_cost.toFixed(6)],["Scenario monthly saving",v.scenario_monthly_saving.toFixed(6)],["Scenario annual saving",v.scenario_yearly_saving.toFixed(6)]];
       const url=URL.createObjectURL(new Blob([rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
       const a=document.createElement("a");a.href=url;a.download="energylab-demo-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
     });
