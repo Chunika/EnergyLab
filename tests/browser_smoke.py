@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as folder:
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto(base)
-        page.get_by_text("Electric heater",exact=True).wait_for()
+        page.locator("#device-rows").get_by_text("Electric heater",exact=True).wait_for()
         assert page.locator("#month-cost").inner_text()=="€43.66",page.locator("#month-cost").inner_text()
         page.screenshot(path=str(Path(folder)/"dashboard-desktop.png"),full_page=True)
         page.get_by_role("button",name="Add appliance").click()
@@ -23,21 +23,21 @@ with tempfile.TemporaryDirectory() as folder:
         modal.get_by_label("Hours per day").fill("2")
         modal.get_by_label("Usage reduction (%)").fill("25")
         modal.get_by_role("button",name="Save appliance").click()
-        page.get_by_text("QA heater",exact=True).wait_for()
+        page.locator("#device-rows").get_by_text("QA heater",exact=True).wait_for()
         assert page.locator("#month-cost").inner_text()=="€58.06",page.locator("#month-cost").inner_text()
         page.get_by_role("button",name="Edit QA heater").click()
         modal.get_by_label("Hours per day").fill("3")
         modal.get_by_role("button",name="Save appliance").click()
         page.wait_for_function("document.querySelector('#month-cost').textContent === '€65.26'")
         page.reload()
-        page.get_by_text("QA heater",exact=True).wait_for()
+        page.locator("#device-rows").get_by_text("QA heater",exact=True).wait_for()
         assert page.locator("#month-cost").inner_text()=="€65.26"
         page.get_by_label("Current €/kWh").fill(".3")
         page.get_by_role("button",name="Update tariffs").click()
         page.wait_for_function("document.querySelector('#hero-note').textContent.includes('€0.30')")
         page.once("dialog",lambda d:d.accept())
         page.get_by_role("button",name="Remove QA heater").click()
-        page.get_by_text("QA heater",exact=True).wait_for(state="detached")
+        page.locator("#device-rows").get_by_text("QA heater",exact=True).wait_for(state="detached")
         with page.expect_download() as dl:
             page.get_by_role("link",name="Export CSV").click()
         assert dl.value.suggested_filename=="energylab-report.csv"
