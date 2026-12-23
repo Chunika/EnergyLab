@@ -18,6 +18,10 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). On Windows, use `py app.py`
 
 EnergyLab starts with a clearly illustrative sample household. Add, edit or remove appliances to model your own usage. Change the tariff and fixed charges to match a bill. To restore the sample, use **Reset sample data** (asks for confirmation).
 
+## Browser preview
+
+The standalone, browser-only version is in [`docs/index.html`](docs/index.html). Download/open this file to try the interface without installing Python. It uses sample data, local browser storage, and a JavaScript implementation of the same formulas. The full application uses the Python HTTP API and SQLite. Regenerate the preview after frontend changes with `python build_demo.py`.
+
 ## Main features
 
 - Appliance inventory: power rating, average daily hours, quantity and usage reduction.
